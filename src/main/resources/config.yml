@@ -1,0 +1,127 @@
+# ===================== DinoCraft config =====================
+# Edit then run /dino reload
+
+natural-spawning:
+  enabled: true
+  # worlds where dinos can spawn naturally (only normal/overworld-type worlds)
+  worlds:
+    - world
+  interval-seconds: 60       # how often the spawn check runs
+  chance-per-player: 0.30    # chance per player each check (0.0 - 1.0)
+  max-nearby: 3              # max dinos around a player before no more spawn
+  radius-min: 24
+  radius-max: 56
+
+# Dino definitions. Add your own by copying a block!
+#  base:      vanilla mob used as the body. First valid one in the list is used
+#             (so one config works across versions).
+#  behavior:  HOSTILE = attacks players, NEUTRAL = only fights back, PASSIVE = harmless
+#  scale:     body size. Only works on servers 1.20.5+ (SCALE attribute). Ignored on older.
+#  biomes:    name fragments, e.g. jungle, forest, plains. Empty list = everywhere.
+#  drops:     MATERIAL:amount or MATERIAL:min-max
+#  on-spawn-commands: run from console when a dino spawns. Placeholders:
+#             {uuid} {id} {world} {x} {y} {z}  (use for ModelEngine / LibsDisguises etc.)
+dinos:
+  trex:
+    name: "&4T-Rex"
+    base: [RAVAGER]
+    behavior: HOSTILE
+    health: 200
+    damage: 14
+    speed: 0.30
+    knockback-resistance: 1.0
+    follow-range: 40
+    scale: 1.6
+    spawn-weight: 6
+    biomes: [jungle, forest, taiga, savanna, plains]
+    roar: true
+    xp: 150
+    egg-chance: 0.15
+    drops:
+      - BONE:3-8
+      - LEATHER:2-4
+      - COOKED_BEEF:2-5
+    on-spawn-commands: []
+
+  raptor:
+    name: "&6Velociraptor"
+    base: [HUSK, ZOMBIE]
+    behavior: HOSTILE
+    health: 40
+    damage: 6
+    speed: 0.36
+    knockback-resistance: 0.2
+    follow-range: 32
+    scale: 1.0
+    spawn-weight: 30
+    biomes: [jungle, forest, savanna, plains, badlands, desert]
+    roar: false
+    xp: 40
+    egg-chance: 0.08
+    drops:
+      - BONE:1-3
+      - CHICKEN:1-2
+      - FEATHER:0-2
+    on-spawn-commands: []
+
+  triceratops:
+    name: "&2Triceratops"
+    base: [RAVAGER]
+    behavior: NEUTRAL
+    health: 120
+    damage: 10
+    speed: 0.25
+    knockback-resistance: 1.0
+    follow-range: 24
+    scale: 1.3
+    spawn-weight: 20
+    biomes: [plains, forest, savanna, meadow]
+    roar: true
+    xp: 80
+    egg-chance: 0.12
+    drops:
+      - BONE:2-5
+      - LEATHER:2-5
+      - BEEF:2-4
+    on-spawn-commands: []
+
+  brachio:
+    name: "&aBrachiosaurus"
+    base: [IRON_GOLEM, RAVAGER]
+    behavior: PASSIVE
+    health: 300
+    damage: 0
+    speed: 0.20
+    knockback-resistance: 1.0
+    follow-range: 16
+    scale: 2.5
+    spawn-weight: 8
+    biomes: [jungle, forest, plains, savanna]
+    roar: false
+    xp: 200
+    egg-chance: 0.25
+    drops:
+      - BONE:5-12
+      - LEATHER:4-8
+      - BEEF:4-8
+    on-spawn-commands: []
+
+  compy:
+    name: "&eCompsognathus"
+    base: [CHICKEN, ZOMBIE]
+    behavior: PASSIVE
+    health: 8
+    damage: 0
+    speed: 0.30
+    knockback-resistance: 0.0
+    follow-range: 16
+    scale: 1.0
+    spawn-weight: 40
+    biomes: []
+    roar: false
+    xp: 10
+    egg-chance: 0.05
+    drops:
+      - BONE:0-1
+      - FEATHER:1-2
+    on-spawn-commands: []

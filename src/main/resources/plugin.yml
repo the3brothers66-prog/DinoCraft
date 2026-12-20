@@ -1,0 +1,17 @@
+name: DinoCraft
+version: ${project.version}
+main: id.dinocraft.DinoCraft
+api-version: "1.16"
+description: Dinosaurs for your server - config-driven, version-independent (no NMS).
+commands:
+  dino:
+    description: DinoCraft main command
+    usage: /<command> <list|spawn|egg|clear|reload>
+    aliases: [dinocraft]
+permissions:
+  dinocraft.admin:
+    description: Use all /dino admin commands
+    default: op
+  dinocraft.egg.use:
+    description: Hatch dino eggs
+    default: true
